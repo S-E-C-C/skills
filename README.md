@@ -9,8 +9,8 @@
   <img alt="4 packs" src="https://img.shields.io/badge/packs-4-7aa2ff.svg">
   <img alt="16 skills" src="https://img.shields.io/badge/skills-16-7aa2ff.svg">
   <img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-orange.svg">
-  <a href="https://github.com/F-e-u-e-r/skills/issues"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
-  <a href="https://github.com/F-e-u-e-r/skills/actions/workflows/checks.yml"><img alt="checks" src="https://github.com/F-e-u-e-r/skills/actions/workflows/checks.yml/badge.svg"></a>
+  <a href="https://github.com/S-E-C-C/skills/issues"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
+  <a href="https://github.com/S-E-C-C/skills/actions/workflows/checks.yml"><img alt="checks" src="https://github.com/S-E-C-C/skills/actions/workflows/checks.yml/badge.svg"></a>
 </p>
 
 <p align="center"><strong>English</strong> · <a href="README.zh-Hant.md">繁體中文</a></p>
@@ -90,7 +90,7 @@ is the **marketplace**; add it once, then install whichever plugins you want. In
 `opus-pack`:
 
 ```
-/plugin marketplace add F-e-u-e-r/skills
+/plugin marketplace add S-E-C-C/skills
 /plugin install ops-pack@opus-pack
 /plugin install planning-pack@opus-pack
 /plugin install design-pack@opus-pack

@@ -21,8 +21,8 @@ table, a final status line) printed BEFORE it exits with the verdict.
 
 Usage - make it the ONLY or LAST command of the background task:
 
-    python3 hooks/bounded_wait.py pr-checks 294 --sha "$(git rev-parse HEAD)" --repo F-e-u-e-r/skills > out 2>&1
-    python3 hooks/bounded_wait.py run 41723048498 --repo F-e-u-e-r/skills --deadline 1200
+    python3 hooks/bounded_wait.py pr-checks 294 --sha "$(git rev-parse HEAD)" --repo S-E-C-C/skills > out 2>&1
+    python3 hooks/bounded_wait.py run 41723048498 --repo S-E-C-C/skills --deadline 1200
 
 pr-checks REQUIRES --sha, the PR head commit whose checks you are waiting for:
 right after a push the PR can still list the previous head's (green) checks,
