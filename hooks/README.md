@@ -47,6 +47,7 @@ bash hooks/test-gate-credential-destruction.sh
 bash hooks/test-skill-vetting-advisory.sh
 bash hooks/test-skill_snapshot.sh
 bash hooks/test-bounded_wait.sh
+bash hooks/test-reviewer_run.sh
 ```
 
 Then add to `.claude/settings.json`:
@@ -188,6 +189,21 @@ for), so a previous head's green checks right after a push are never taken as
 this commit's. Run it as the last command of a background task
 (`python3 hooks/bounded_wait.py pr-checks 294 --sha "$(git rev-parse HEAD)" --repo OWNER/REPO > out 2>&1`);
 a trailing `; tail out` would make the task report tail's status instead.
+
+**Development tool (not a hook) — bounded external reviewer run.**
+`hooks/reviewer_run.py` (Python 3 stdlib, tested 2026-12-02, issue #296) runs one
+cross-model reviewer command with stdin and a deadline it owns: the child's
+stdin is `/dev/null` or a regular `--stdin-file`, never the inherited one (a
+positional-prompt `codex exec` appends piped stdin and blocks on an open one);
+`--deadline` is required, and at expiry, or when the tool itself gets SIGTERM,
+SIGHUP or SIGINT, the reviewer's whole process group is killed and reaped.
+The body is promoted from `<out>.partial` to `<out>` only when the reviewer
+exits on its own, so a timed-out or killed review cannot be read as a verdict.
+The final `REVIEWER_RUN status=...` line decides: only `COMPLETED` means the
+lens is present. The exit code alone is ambiguous (`124` deadline, `125`
+launch error, `128+N` INTERRUPTED by signal N or a reviewer SIGNALLED by N,
+otherwise the reviewer's own status, which may itself be 124)
+(`python3 hooks/reviewer_run.py --deadline 600 --out review.txt -- codex exec -m MODEL "$(cat packet.md)"`).
 
 The three gating hooks append audit events to `~/.claude/hooks/hooks.log` and the
 advisory vetting hook to `<CLAUDE_CONFIG_DIR>/skill-vetting/advisory.log`
