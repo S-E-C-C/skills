@@ -118,6 +118,20 @@ explicit rubric, and a required structured verdict (last line `PROCEED` or
   delegation-and-review §3's reviewer-principal confinement applies, and
   that run is never described with packet-only assumptions ("cannot see
   your repo", packet-bounded egress).
+- **A reviewer sandbox's writable set decides where the packet may live.** A
+  "read-only" reviewer sandbox can still allow writes outside the repo. One
+  observed case: grok 1.0.96's `--sandbox read-only` on macOS blocked
+  writes to the repo and `$HOME` but allowed them under `/tmp` (N=1 per
+  arm, 2026-12-01; re-probe per version); its own profile log also listed
+  `/var/folders`, `$TMPDIR` and the CLI's config dir as writable, which
+  that probe did not test. A packet or verdict file staged in a writable
+  path can be rewritten by the reviewer it is meant to constrain. Verdict
+  files always live outside every reviewer's writable set. Keep the packet
+  there too; if it must be staged in a writable path, record its digest
+  before dispatch and re-check it before you trust any verdict. A digest
+  catches a changed packet only: it says nothing about a verdict file, and
+  misses an edit the reviewer restored before your check. Never assume the
+  sandbox name describes the boundary; read or probe its writable paths.
 - neg: a packet that says "review the repo" and assumes the reviewer sees your
   working tree — it reviews nothing, or hallucinates.
 
@@ -314,9 +328,29 @@ stop and escalate with the trail — never loop "until all PROCEED" unbounded.
   channel alone proves no served model. Provider mechanics, the maturity record,
   and tracking issues #295/#296 live in `references/served-identity.md`
   (volatile — re-verify at session time).
-- High-effort runs take minutes → run backgrounded with a wall-clock cap
-  (default ~10 minutes; the user can raise it); on timeout, kill and record
-  a gap.
+- **Every reviewer attempt owns its stdin and its deadline — in code, not by
+  convention** (#296). High-effort runs take minutes, so they run
+  backgrounded, and a background launcher hands its child whatever stdin the
+  parent had. A reviewer given a positional prompt while that stdin is piped
+  and never closed (`codex exec "<prompt>"` appends piped stdin as extra
+  input) waits for an EOF that never comes. One such Codex leg sat blocked
+  for about three days. Stdin is `/dev/null` for a positional prompt, or a
+  finite prompt file for prompt-via-stdin (`codex exec ... -`); never the
+  inherited one. The wall-clock cap (default ~10 minutes; the user can raise
+  it) is owned by the PARENT, which kills the reviewer's whole process group
+  at expiry and reaps it. A missing `timeout(1)` is no reason to drop the
+  cap. A deadline hit is a missing lens, never a verdict: no body that
+  exists at the kill may be read as the review, even one that already says
+  `PROCEED`. The pack repository's `hooks/reviewer_run.py` (Python stdlib;
+  not in the plugin bundle, so copy it to a user-level install such as
+  `~/.local/share/ops-pack/`) enforces all of this:
+  `reviewer_run.py --deadline S --out F [--stdin-file P] -- <reviewer argv>`
+  and its final `REVIEWER_RUN status=...` line decides: only `COMPLETED`
+  means the lens is present (the exit code alone is ambiguous, since a
+  reviewer may itself exit 124). Launch through it, or through a launcher
+  that owns stdin, the deadline, the process group and the output the same
+  way. A direct invocation that owns none of them is how the incident
+  happened.
 - **Partial failure ≠ dual gate.** One reviewer OK + one quota/timeout is a
   single-lens review: record the missing lens, don't claim cross-model.
 
