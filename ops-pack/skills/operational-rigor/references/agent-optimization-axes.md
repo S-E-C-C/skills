@@ -17,7 +17,7 @@ breakage does not make it one. (`unprobed` — see `references/provenance.md`.)
 | **Data integrity** | Do not sacrifice accuracy, de-duplication, or historical integrity for faster processing. |
 | **Durability** | Do not weaken established persistence guarantees for write speed, including fsync, transactions, and atomic writes. |
 | **Recovery** | Consider crashes, abnormal termination, insufficient disk space, data corruption, and version rollback. State the expected behavior for each one the change can affect. |
-| **Resource efficiency** | Measure RAM, CPU, GPU, energy, and disk I/O together, for each one the change can affect. Moving cost to another resource fails this axis unless the tradeoff is measured and accepted by whoever owns the contract. |
+| **Resource efficiency** | Measure RAM, CPU, GPU, energy, and disk I/O together, for each one the change can affect. Moving cost to another resource fails this axis unless the tradeoff is measured and accepted by the owner. |
 | **Verification** | Write independent benchmarks and correctness criteria before implementation; run them before claiming success. The oracle compares against established behavior, including accounting, de-duplication, limits, persistence, and recovery where the change can affect them. |
 | **Transparency** | Report unmet targets, regressions, and anything you could not verify. Do not force a "successful" result. |
 
@@ -37,9 +37,10 @@ breakage does not make it one. (`unprobed` — see `references/provenance.md`.)
    tradeoff that is measured and accepted by the owner is a `pass` whose
    evidence names the tradeoff. When several apply to resource efficiency, the
    first match wins: `fail`, then `not measured`, then `pass`.
-4. **Limit the claim to what was measured.** While any affected resource is
-   `not measured`, state only the measured numbers and name the gap; do not
-   claim an overall efficiency win.
+4. **Limit the claim to what was measured.** If any axis is `fail`, this step
+   does not apply: make no improvement claim. Otherwise, while any affected
+   resource is `not measured`, state only the measured numbers and name the
+   gap; do not claim an overall efficiency win.
 
 **Done:** all eleven axes have a recorded result, and the report names every
 `fail` and `not measured`.
