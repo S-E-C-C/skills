@@ -719,7 +719,7 @@ before implementation, and two named false wins: removing a feature, and
 moving cost to an unmeasured resource. Two outside model families reviewed the
 outline and both returned FIX; their findings shaped this text (oracle before
 implementation, every axis named, multipliers as targets rather than scope,
-one canonical copy). Three rounds on the concrete text followed: one family
-reached PROCEED in rounds 2 and 3; the other returned FIX each time, and its
-round-3 items were fixed without a further review round. There is no measured incident behind it. It ships
-`unprobed` per the covenant, and its probe joins the standing #115 queue.
+one canonical copy). Further rounds on the concrete text followed; the
+change record carries their verdicts. There is no measured incident behind
+it. It ships `unprobed` per the covenant, and its probe joins the standing
+#115 queue.

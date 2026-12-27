@@ -35,7 +35,8 @@ breakage does not make it one. (`unprobed` — see `references/provenance.md`.)
    of cost onto a resource you did not measure is `fail`. A measured gain
    that misses its target is a `pass` whose evidence names the miss. A resource
    tradeoff that is measured and accepted by the owner is a `pass` whose
-   evidence names the tradeoff.
+   evidence names the tradeoff. When several apply to resource efficiency, the
+   first match wins: `fail`, then `not measured`, then `pass`.
 4. **Limit the claim to what was measured.** While any affected resource is
    `not measured`, state only the measured numbers and name the gap; do not
    claim an overall efficiency win.
