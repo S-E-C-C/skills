@@ -709,3 +709,17 @@ channel, or an explicit owner request. These incidents are motivation
 and evidence, not benchmark results. The rule ships `unprobed` per the
 covenant — it has not been probed on this pack's fixtures — and its
 probe joins the standing #115 queue.
+
+The §2 optimization pointer and `references/agent-optimization-axes.md`
+(2026-12-27) come from an owner-written requirements table for an efficiency
+program on a usage-metering app: eleven axes that an optimization must satisfy
+together. Much of it overlaps standing rules (executed evidence, honest
+completion, scope). What it adds is the joint obligation, criteria written
+before implementation, and two named false wins: removing a feature, and
+moving cost to an unmeasured resource. Two outside model families reviewed the
+outline and both returned FIX; their findings shaped this text (oracle before
+implementation, every axis named, multipliers as targets rather than scope,
+one canonical copy). Three rounds on the concrete text followed: one family
+reached PROCEED in rounds 2 and 3; the other returned FIX each time, and its
+round-3 items were fixed without a further review round. There is no measured incident behind it. It ships
+`unprobed` per the covenant, and its probe joins the standing #115 queue.
