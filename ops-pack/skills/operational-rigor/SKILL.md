@@ -747,6 +747,13 @@ When rigor conflicts with finishing sooner, rigor wins.
   what was asked for. This is the
   plan-time counterpart of §5's over-engineering slop-pattern, which catches it
   only after the code exists. (`unprobed` — see Provenance.)
+- **Optimizing latency, memory, footprint, cost, or throughput? Load
+  `references/agent-optimization-axes.md` before implementation.** Write the
+  metric, independent benchmark, baseline, target, and correctness oracle
+  first; before claiming the win, record a result for each of its eleven
+  axes. A gain that comes from removing a feature, or from moving cost to an
+  unmeasured resource, is not a win.
+  (`unprobed` — see Provenance.)
 - If a precondition is falsified mid-run, halt, state the observation, and replan.
 
 ## 3. Scope containment
